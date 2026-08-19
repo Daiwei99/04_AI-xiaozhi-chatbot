@@ -1,0 +1,44 @@
+# ── ESP-IDF 编译产物 ────────────────────────────────
+# build/ 里有 68MB 的 .a、38MB 的 .elf、22MB 的 .map，
+# 而且 compile_commands.json / build.ninja 里写满本机绝对路径
+build/
+
+# ── IDF 组件管理器自动下载的依赖 ──────────────────────
+# 不用传：dependencies.lock 已经把每个组件的版本和 hash 钉死了，
+# 别人 idf.py build 时会自动下载同样的版本。
+# 里面还有 15.7MB 的字体 otf 和 14.3MB 的字体 .c，传了纯占空间。
+managed_components/
+
+# ── 🔴 设备凭据（绝对不能传）──────────────────────────
+# res.json 含 MQTT 真实密码、板子 MAC、base64 编码的公网 IP、激活码。
+# 想知道格式看 res.json.example。
+res.json
+
+# ── 超过 GitHub 100MB 单文件硬上限 ───────────────────
+# xiaozhi-music-port.7z 是 515MB，push 会被直接 reject。
+# 走 GitHub Release 附件上传（见 README 的「移植包下载」一节）。
+*.7z
+*.zip
+*.rar
+
+# ── 备份 / 临时文件 ─────────────────────────────────
+*.bak
+*.bak-*
+*.old
+sdkconfig.old
+tmp/
+temp/
+
+# ── 编辑器 / 系统 ───────────────────────────────────
+.vscode/
+.devcontainer/
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+
+# ── 说明：sdkconfig 是**故意不排除**的 ─────────────────
+# 工程自带的 01_AI xiaozhi chatbot_pro/.gitignore 里排除了 sdkconfig，
+# 但那会让别人拿到工程后无法复现配置（240MHz / PSRAM / DIO / 分区表 等
+# 几十项都在里面），而且实测扫过：sdkconfig 里没有任何凭据或本机路径。
+# 所以这里刻意让它进版本库。

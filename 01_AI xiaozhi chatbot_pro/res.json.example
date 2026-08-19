@@ -1,0 +1,43 @@
+{
+    "_comment": "这是 res.json 的格式示例。真实的 res.json 含设备凭据，已被 .gitignore 排除，不要提交。",
+    "_howto": "res.json 是设备第一次向 https://api.tenclass.net/xiaozhi/ota/ POST 之后，服务器返回并保存下来的。不需要手写：烧录固件、配网成功、设备自己请求一次就会生成。",
+
+    "mqtt": {
+        "endpoint": "mqtt.xiaozhi.me",
+        "client_id": "GID_test@@@<你板子的MAC，下划线分隔>@@@<UUID>",
+        "username": "<base64，解开是 {\"ip\":\"你的公网IP\"}>",
+        "password": "<base64，解开是 32 字节二进制密钥>",
+        "publish_topic": "device-server",
+        "subscribe_topic": "null"
+    },
+
+    "websocket": {
+        "url": "wss://api.tenclass.net/xiaozhi/v1/",
+        "token": "test-token"
+    },
+
+    "server_time": {
+        "timestamp": 0,
+        "timezone_offset": 480
+    },
+
+    "firmware": {
+        "version": "1.0.1",
+        "url": ""
+    },
+
+    "activation": {
+        "code": "<6位激活码，显示在屏幕上让用户去 xiaozhi.me 输入>",
+        "message": "xiaozhi.me\n<6位激活码>",
+        "challenge": "<UUID，服务器下发的挑战值>"
+    },
+
+    "_fields": {
+        "mqtt.client_id": "含设备 MAC 地址，是设备身份的一部分",
+        "mqtt.username": "服务器把请求方的公网 IP 编进来的，会泄露你的网络位置",
+        "mqtt.password": "🔴 真实凭据。泄露等于别人能冒充你的设备连 MQTT",
+        "websocket.token": "WebSocket 鉴权用，请求头里发 'Bearer <token>'",
+        "activation.code": "首次激活用，绑定到你的小智账号",
+        "server_time.timezone_offset": "分钟，480 = UTC+8"
+    }
+}
